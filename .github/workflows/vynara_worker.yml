@@ -1,0 +1,38 @@
+name: Vynara Blender Worker
+
+on:
+  repository_dispatch:
+    types: [vynara_generate]
+
+jobs:
+  build_3d_asset:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Restore Blender Cache
+        id: blender-cache
+        uses: actions/cache@v4
+        with:
+          path: /opt/blender
+          key: blender-4.2-linux-x64
+
+      - name: Download Blender Binary
+        if: steps.blender-cache.outputs.cache-hit != 'true'
+        run: |
+          sudo mkdir -p /opt/blender
+          curl -sL https://download.blender.org/release/Blender4.2/blender-4.2.0-linux-x64.tar.xz | sudo tar -xJ --strip-components=1 -C /opt/blender
+
+      - name: Execute Blender Python Script
+        run: |
+          mkdir -p output
+          echo "${{ github.event.client_payload.bpy_script }}" > run_task.py
+          /opt/blender/blender -b -P run_task.py -- output/model.glb
+
+      - name: Upload Finished Model
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.client_payload.asset_id }}
+          path: output/model.glb
