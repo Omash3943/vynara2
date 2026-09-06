@@ -38,7 +38,7 @@ jobs:
         run: |
           mkdir -p output
           
-          # Write the Python script using Base64 decode and syntax validation
+          # Write the Python script using Base64 decode, operator auto-repair, and syntax validation
           python3 - << 'EOF'
           import json, os, sys, re, base64, py_compile
 
@@ -120,6 +120,10 @@ jobs:
           bpy_script = bpy_script.replace(".primitive_cylinder_create(", ".primitive_cylinder_add(")
           bpy_script = bpy_script.replace(".primitive_cone_create(", ".primitive_cone_add(")
           bpy_script = bpy_script.replace(".primitive_uv_sphere_create(", ".primitive_uv_sphere_add(")
+
+          # Auto-Repair 4: Fix hallucinated lighting and camera operators
+          bpy_script = bpy_script.replace("bpy.ops.light.add(", "bpy.ops.object.light_add(")
+          bpy_script = bpy_script.replace("bpy.ops.camera.add(", "bpy.ops.object.camera_add(")
 
           # Ensure standardized GLTF/GLB export command exists safely at root indentation
           if 'export_scene.gltf' not in bpy_script:
