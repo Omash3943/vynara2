@@ -170,4 +170,4 @@ jobs:
         with:
           name: ${{ github.event.client_payload.asset_id || 'vynara-artifact' }}
           path: output/
-          if-no-files-found: warn
+          if-no-files-found: warn 
