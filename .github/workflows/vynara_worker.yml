@@ -1,4 +1,4 @@
-name: Vynara Blender Worker
+name: Vynara Blender Worker 
 
 on:
   repository_dispatch:
