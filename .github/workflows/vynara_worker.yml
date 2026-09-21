@@ -437,4 +437,4 @@ if has_anim and not os.path.exists('output/cinematic.mp4'):
           name: ${{ github.event.client_payload.asset_id || 'vynara-artifact' }}
           path: output/
           retention-days: 3
-          if-no-files-found: warn
+          if-no-files-found: warn 
